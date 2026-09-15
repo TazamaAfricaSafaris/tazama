@@ -8,6 +8,51 @@ import HeadSEO from '~/components/ui/Head'
 import { lodges } from '~/data/lodges'
 import { base_keywords } from '~/lib/constants'
 
+const LodgeCard = ({ lodge, featured = false }) => (
+    <Link
+        href={`/lodges/${lodge.link}`}
+        className={`group block ${featured ? 'col-span-2 md:col-span-4' : 'col-span-1 md:col-span-2'}`}
+    >
+        <div
+            className={`relative w-full overflow-hidden rounded-2xl ${
+                featured ? 'h-80 md:h-[32rem]' : 'h-56 md:h-64'
+            }`}
+        >
+            <img
+                src={lodge.img}
+                alt={lodge.title}
+                className='w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]'
+            />
+            <div className='absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 via-black/10 to-transparent' />
+
+            <div className='absolute inset-x-0 bottom-0 p-4 md:p-5'>
+                <p className='text-white text-lg md:text-xl leading-tight'>{lodge.title}</p>
+                {lodge.location && (
+                    <p className='text-white/75 text-sm mt-1 flex items-center gap-1.5'>
+                        <svg width='12' height='12' viewBox='0 0 24 24' fill='none' className='shrink-0'>
+                            <path
+                                d='M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z'
+                                stroke='currentColor'
+                                strokeWidth='1.6'
+                            />
+                            <circle cx='12' cy='9.5' r='2.2' stroke='currentColor' strokeWidth='1.6' />
+                        </svg>
+                        {lodge.location}
+                    </p>
+                )}
+            </div>
+        </div>
+    </Link>
+)
+
+const LodgeGrid = ({ items }) => (
+    <div className='grid grid-cols-2 md:grid-cols-6 gap-3 md:gap-4'>
+        {items.map((lodge, index) => (
+            <LodgeCard key={lodge.link} lodge={lodge} featured={index % 5 === 0} />
+        ))}
+    </div>
+)
+
 const Page = () => {
 
     const content = [
@@ -39,60 +84,25 @@ const Page = () => {
                     }
                 </div>
 
-                <section className='max-w-5xl mx-auto mt-16'>
-                    <h4 className="text-4xl mb-3 text-primary">Tazama Africa Safaris collection of accommodations for your adventure</h4>
-                    <p className='max-w-5xl mb-6'>
-                        Featuring Tanzania’s most pristine wilderness and beach settings, this coveted collection is designed for friends and families who want to celebrate their most precious connections surrounded by nothing but nature.
-                    </p>
+                <section className='max-w-6xl mx-auto mt-20 px-4'>
+                    <div className='mb-12 max-w-2xl'>
+                        <h4 className='text-4xl md:text-5xl mb-4 text-primary leading-tight'>
+                            A collection built for the people you travel with
+                        </h4>
+                        <p className='text-neutral-600'>
+                            Tanzania's most pristine wilderness and beach settings, chosen for friends and families who want to celebrate their most precious connections surrounded by nothing but nature.
+                        </p>
+                    </div>
 
                     <Tabs>
                         <Tab label={'All'}>
-                            <div className='grid grid-cols-2 lg:grid-cols-3 gap-8'>
-                                {
-                                    lodges.map((lodge, index) => (
-                                        <Link href={`/lodges/${lodge.link}`} key={index}>
-                                            <div className='w-full'>
-                                                <div className='w-full h-80 md:h-96'>
-                                                    <img src={`${lodge.img}`} alt={lodge.title} className='w-full h-full object-cover'/>
-                                                </div>
-                                                <p className='mt-2 text-lg'>{lodge.title}</p>
-                                            </div>
-                                        </Link>
-                                    ))
-                                }
-                            </div>
+                            <LodgeGrid items={lodges} />
                         </Tab>
                         <Tab label={'Beach'}>
-                            <div className='grid grid-cols-2 lg:grid-cols-3 gap-8'>
-                                {
-                                    lodges.filter(lodge => lodge.category === "Beach").map((lodge, index) => (
-                                        <Link href={`/lodges/${lodge.link}`} key={index}>
-                                            <div className='w-full'>
-                                                <div className='w-full h-80 md:h-96'>
-                                                    <img src={`${lodge.img}`} alt={lodge.title} className='w-full h-full object-cover'/>
-                                                </div>
-                                                <p className='mt-2 text-lg'>{lodge.title}</p>
-                                            </div>
-                                        </Link>
-                                    ))
-                                }
-                            </div>
+                            <LodgeGrid items={lodges.filter(lodge => lodge.category === "Beach")} />
                         </Tab>
                         <Tab label={'Safari'}>
-                            <div className='grid grid-cols-2 lg:grid-cols-3 gap-8'>
-                                {
-                                    lodges.filter(lodge => lodge.category === "Safari").map((lodge, index) => (
-                                        <Link href={`/lodges/${lodge.link}`} key={index}>
-                                            <div className='w-full'>
-                                                <div className='w-full h-80 md:h-96'>
-                                                    <img src={`${lodge.img}`} alt={lodge.title} className='w-full h-full object-cover'/>
-                                                </div>
-                                                <p className='mt-2 text-lg'>{lodge.title}</p>
-                                            </div>
-                                        </Link>
-                                    ))
-                                }
-                            </div>
+                            <LodgeGrid items={lodges.filter(lodge => lodge.category === "Safari")} />
                         </Tab>
                     </Tabs>
                 </section>

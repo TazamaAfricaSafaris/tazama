@@ -23,11 +23,14 @@ const Tabs: React.FC<TabsProps> = ({ children, orientation = "horizontal", defau
     setActiveTab(newActiveTab)
   }
 
-  const containerClass = orientation === "vertical" ? "flex gap-4" : "flex flex-col"
+  const containerClass = orientation === "vertical" ? "flex gap-8" : "flex flex-col"
 
-  const tabsContainerClass = orientation === "vertical" ? "flex flex-col min-w-[200px]" : "flex"
+  const tabsContainerClass =
+    orientation === "vertical"
+      ? "flex flex-col gap-1 min-w-[200px] bg-neutral-100 rounded-2xl p-1.5 h-fit"
+      : "inline-flex gap-1 bg-neutral-100 rounded-full p-1.5 w-fit"
 
-  const contentClass = orientation === "vertical" ? "flex-1 py-4" : "py-4"
+  const contentClass = orientation === "vertical" ? "flex-1 py-2" : "py-8"
 
   return (
     <div className={containerClass}>
@@ -35,18 +38,24 @@ const Tabs: React.FC<TabsProps> = ({ children, orientation = "horizontal", defau
         {React.Children.map(children, (child, id) => {
           const tab = child as React.ReactElement<Props>
           if (tab?.props?.label) {
+            const isActive = activeTab === tab.props.label
+
             const buttonClass =
               orientation === "vertical"
-                ? `${activeTab === tab?.props.label ? "border-l-2 border-primary font-bold bg-primary/5" : ""} text-gray-700 font-medium py-3 px-4 text-left hover:bg-gray-50 transition-colors`
-                : `${activeTab === tab?.props.label ? "border-b-2 border-primary font-bold" : ""} flex-1 text-gray-700 font-medium py-2 px-4 text-center hover:bg-gray-50 transition-colors`
+                ? `${
+                    isActive
+                      ? "bg-white text-primary font-medium shadow-sm"
+                      : "text-neutral-500 hover:text-neutral-800"
+                  } rounded-xl py-2.5 px-4 text-left transition-colors duration-200`
+                : `${
+                    isActive
+                      ? "bg-white text-primary font-medium shadow-sm"
+                      : "text-neutral-500 hover:text-neutral-800"
+                  } rounded-full py-2 px-5 text-sm transition-colors duration-200`
 
             return (
-              <button
-                key={id}
-                className={buttonClass}
-                onClick={(e) => handleClick(e, (child as React.ReactElement<Props>)?.props.label)}
-              >
-                {tab?.props.label}
+              <button key={id} className={buttonClass} onClick={(e) => handleClick(e, tab.props.label)}>
+                {tab.props.label}
               </button>
             )
           }
