@@ -15,9 +15,20 @@ const Page = ({ images }: { images: ImageProps[] }) => {
     return (
         <>
             <HeadSEO 
-                title="Gibb's Farm | Tazama Africa Safari" 
-                description="Experience the charm of Gibb's Farm, a historic farm lodge offering luxury accommodation near Ngorongoro Crater. Enjoy farm-to-table dining, coffee plantation tours, and a perfect sanctuary between safari adventures."
-            />
+                            title="Gibb's Farm | Tazama Africa Safaris"
+                            description="A luxury lodge in Northern Tanzania, Gibb’s Farm offers a welcome respite for the East Africa safari traveller. Immerse yourself in a sanctuary for the senses, where the farm’s gentle rhythms impart a sense of peace and well-being. Experience a sense of place as you recline on your verandah, walk in the Ngorongoro Forest or explore the back roads of Karatu."
+                            path="/lodges/gibbs-farm"
+                            image="https://res.cloudinary.com/drhl0yu7y/image/upload/v1730366312/lodges/gibbs-farm/Gibbs-Farm-restaurant-path-1_dakt8u.jpg"
+                            jsonLd={{
+                                "@context": "https://schema.org",
+                                "@type": "Lodge",
+                                name: "Gibb's Farm",
+                                description: "Situated in the western corridor of the legendary Serengeti, Gibb's Farm overlooks a natural waterhole and the tree line of the Grumeti River. ",
+                                image: "https://res.cloudinary.com/drhl0yu7y/image/upload/v1730366312/lodges/gibbs-farm/Gibbs-Farm-restaurant-path-1_dakt8u.jpg",
+                                url: "https://www.tazamaafricasafari.com/lodges/gibbs-farm",
+                                keywords: base_keywords
+                            }}
+                        />
 
             <div className="relative h-screen">
                 <div className="absolute bottom-0 left-0 right-0 top-0 flex flex-col items-start justify-center bg-black/60 text-white">

@@ -17,8 +17,19 @@ const Page = ({ images }: { images: ImageProps[] }) => {
     return (
         <>
             <HeadSEO 
-                title="Four Seasons Safari Lodge Serengeti | Tazama Africa Safari" 
-                description="Experience unparalleled luxury at Four Seasons Safari Lodge Serengeti. Enjoy pristine infinity pools, exceptional dining, and world-class service while witnessing spectacular wildlife from the heart of Tanzania's most famous national park."
+                title="Four Seasons Safari Lodge | Tazama Africa Safaris"
+                description="Deep within Africa’s renowned Serengeti National Park, Four Seasons Safari Lodge welcomes you to a sanctuary of trademark comfort. Each beautifully furnished guest room offers furnished sundecks, pristine infinity-edge pools and outdoor showers for the ultimate combination of luxury and memorable ambience."
+                path="/lodges/four-seasons-safari-lodge"
+                image="https://res.cloudinary.com/drhl0yu7y/image/upload/v1730454796/lodges/four-seasons/twin-room-four-seasons-serengeti-tanzania_c8hcab.jpg"
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "Lodge",
+                    name: "Four Seasons Safari Lodge",
+                    description: "Situated in the western corridor of the legendary Serengeti, Four Seasons Safari Lodge overlooks a natural waterhole and the tree line of the Grumeti River. ",
+                    image: "https://res.cloudinary.com/drhl0yu7y/image/upload/v1730454796/lodges/four-seasons/twin-room-four-seasons-serengeti-tanzania_c8hcab.jpg",
+                    url: "https://www.tazamaafricasafari.com/lodges/four-seasons-safari-lodge",
+                    keywords: base_keywords
+                }}
             />
             <div className="relative h-screen">
                 <div className="absolute bottom-0 left-0 right-0 top-0 flex flex-col items-start justify-center bg-black/60 text-white overflow-hidden">

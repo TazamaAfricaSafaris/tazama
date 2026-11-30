@@ -36,7 +36,21 @@ const activities = [
 const Page = ({ images }: { images: ImageProps[] }) => {
     return (
         <>
-            <HeadSEO title="Tazama Africa Safari | Jabali Ridge"  />
+            <HeadSEO
+                title="Jabali Ridge | Tazama Africa Safaris"
+                description="Jabali Ridge offers eight expansive and romantic suites surrounded by ancient giant granite boulders. The setting provides stunning views across a sprawling baobab forest and the grasslands beyond. Each suite features king-sized beds with breathtaking vistas from your living area, en suite bathroom, and private veranda with a sunken lounge outdoor seating area. Between safari adventures, soak up the view from your hammock, relax in the infinity pool, or rejuvenate tired muscles in the spa."
+                path="/lodges/jabali-ridge"
+                image="https://res.cloudinary.com/drhl0yu7y/image/upload/v1730364344/lodges/jabali_ridge/Jabali_Ridge_Infinity_Pool_uryvob.jpg"
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "Lodge",
+                    name: "Jabali Ridge",
+                    description: "Jabali Ridge offers eight expansive and romantic suites surrounded by ancient giant granite boulders. The setting provides stunning views across a sprawling baobab forest and the grasslands beyond.",
+                    image: "https://res.cloudinary.com/drhl0yu7y/image/upload/v1730364344/lodges/jabali_ridge/Jabali_Ridge_Infinity_Pool_uryvob.jpg",
+                    url: "https://www.tazamaafricasafari.com/lodges/jabali-ridge",
+                    keywords: base_keywords
+                }}
+            />
             <div className="relative h-screen">
                 <div className="absolute bottom-0 left-0 right-0 top-0 flex flex-col items-start justify-center bg-black/60 text-white overflow-hidden">
                     <Image

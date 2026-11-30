@@ -14,9 +14,20 @@ import CallToAction from '~/components/CallToAction'
 const Page = ({ images }: { images: ImageProps[] }) => {
     return (
         <>
-            <HeadSEO 
-                title='Lake Natron Camp | Tazama Africa Safari' 
-                description="Stay at the unique Lake Natron Camp, an ecological retreat in one of Tanzania's most dramatic landscapes. Experience flamingo breeding grounds, Ol Doinyo Lengai volcano treks, and Maasai culture in this extraordinary wilderness setting."
+            <HeadSEO
+                title="Lake Natron Camp | Tazama Africa Safaris"
+                description="Lake Natron Camp offers a unique wilderness experience with stunning views of the lake and surrounding landscapes. The camp features comfortable accommodations and excellent safari opportunities."
+                path="/lodges/lake-natron-camp"
+                image="https://res.cloudinary.com/drhl0yu7y/image/upload/v1730117765/lodges/lake-natron-camp/ngare-sero-lake-natron_xglewy.jpg"
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "Lodge",
+                    name: "Lake Natron Camp",
+                    description: "Lake Natron Camp offers a unique wilderness experience with stunning views of the lake and surrounding landscapes. The camp features comfortable accommodations and excellent safari opportunities.",
+                    image: "https://res.cloudinary.com/drhl0yu7y/image/upload/v1730117765/lodges/lake-natron-camp/ngare-sero-lake-natron_xglewy.jpg",
+                    url: "https://www.tazamaafricasafari.com/lodges/lake-natron-camp",
+                    keywords: base_keywords
+                }}
             />
 
             <div className="relative h-screen">

@@ -35,8 +35,18 @@ const Page = () => {
     return (
         <>
             <HeadSEO
-                title="Lion's Paw Camp | Tazama Africa Safari"
-                description="Experience the heart of the Serengeti at Lion's Paw Camp, a luxury tented camp offering exceptional wildlife viewing, personalized service, and authentic safari experiences in one of Africa's most iconic wildlife destinations."
+                title="Lion's Paw | Tazama Africa Safaris"
+                description="Nestled on the Eastern rim of the Ngorongoro Crater, the luxurious Ngorongoro, Lion's Paw presents captivating views of one of the world's most renowned natural wonders. This exquisite property features 19 opulent suites, offering guests a comfortable and stylish sanctuary as they embark on their unforgettable safari adventure."
+                path="/lodges/lions-paw"
+                image="https://res.cloudinary.com/drhl0yu7y/image/upload/v1730203838/lodges/lions-paw/LP_Double_1-min-scaled_dgq0vu.webp"
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "Lodge",
+                    name: "Lion's Paw",
+                    description: "Nestled on the Eastern rim of the Ngorongoro Crater, the luxurious Ngorongoro, Lion's Paw presents captivating views of one of the world's most renowned natural wonders.",
+                    image: "https://res.cloudinary.com/drhl0yu7y/image/upload/v1730203838/lodges/lions-paw/LP_Double_1-min-scaled_dgq0vu.webp",
+                    keywords: base_keywords
+                }}
             />
 
             <div className="relative h-screen">

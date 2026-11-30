@@ -11,9 +11,20 @@ import CallToAction from '~/components/CallToAction'
 const Page = () => {
     return (
         <>
-            <HeadSEO 
-                title="Katambuga House | Tazama Africa Safari" 
-                description="Begin or end your safari journey at Katambuga House, an exclusive private villa near Arusha. Enjoy personalized service, elegant accommodations, and beautiful gardens in this perfect gateway to Tanzania's northern safari circuit."
+            <HeadSEO
+                title="Katambuga House | Tazama Africa Safaris"
+                description="Katambuga House offers eight elegant rooms in a tranquil setting near Arusha. Surrounded by flowering gardens and expansive coffee estates on the Endurance Estate, it provides a peaceful retreat with attention to detail and warm hospitality."
+                path="/lodges/katambuga-house"
+                image="https://res.cloudinary.com/drhl0yu7y/image/upload/v1730282377/lodges/katambuga_house/Katambuga_House_detail_x6pdzu.jpg"
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "Lodge",
+                    name: "Katambuga House",
+                    description: "Katambuga House offers eight elegant rooms in a tranquil setting near Arusha. Surrounded by flowering gardens and expansive coffee estates on the Endurance Estate, it provides a peaceful retreat with attention to detail and warm hospitality.",
+                    image: "https://res.cloudinary.com/drhl0yu7y/image/upload/v1730282377/lodges/katambuga_house/Katambuga_House_detail_x6pdzu.jpg",
+                    url: "https://www.tazamaafricasafari.com/lodges/katambuga-house",
+                    keywords: base_keywords
+                }}
             />
             <div className="relative h-screen">
                 <div className="absolute bottom-0 left-0 right-0 top-0 flex flex-col items-start justify-center bg-black/60 text-white overflow-hidden">

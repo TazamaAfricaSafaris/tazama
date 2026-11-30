@@ -41,10 +41,21 @@ const Page = () => {
 
     return (
         <>
-            <HeadSEO 
-                title='Lemala Camps and Lodges | Tazama Africa Safari' 
-                description="Experience the wilderness in style with Lemala Camps and Lodges. These intimate, luxury tented camps and lodges offer exceptional wildlife viewing, gourmet dining, and authentic safari experiences in Tanzania's most spectacular locations."
+            <HeadSEO
+                title="Lemala Camps & Lodges | Tazama Africa Safaris"
+                description="Nestled in the heart of the Serengeti, Lemala Nanyukie offers an unparalleled safari experience. This luxurious tented camp is situated in a secluded area, providing guests with a sense of intimacy and exclusivity amidst the vast savannah plains. The camp features spacious tents, each elegantly designed with contemporary furnishings and equipped with all modern amenities to ensure a comfortable stay."
+                path="/lodges/lemala-camps-and-lodges"
+                image="lodges/lemala-camps/lemala-nanyukie-bonfire.jpg"
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "Lodge",
+                    name: "Lemala Camps & Lodges",
+                    description: "Nestled in the heart of the Serengeti, Lemala Nanyukie offers an unparalleled safari experience. This luxurious tented camp is situated in a secluded area, providing guests with a sense of intimacy and exclusivity amidst the vast savannah plains.",
+                    image: "lodges/lemala-camps/lemala-nanyukie-bonfire.jpg",
+                    keywords: base_keywords
+                }}
             />
+            
             <PrimaryHeader title="Lemala Camps and Lodge" image='lodges/lemala-camps/lemala-nanyukie-bonfire.jpg' />
 
             <div className='my-20 max-w-5xl mx-auto md:px-8 px-4'>

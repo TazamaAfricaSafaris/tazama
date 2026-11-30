@@ -9,7 +9,21 @@ import CallToAction from "~/components/CallToAction"
 const Page = () => {
     return (
         <>
-            <HeadSEO title='Tazama Africa Safari | Konokono Beach Resort & Spa'  />
+            <HeadSEO
+                title="Konokono Beach Resort | Tazama Africa Safaris"
+                description="Konokono Beach Resort offers a luxurious beachfront experience with modern amenities and stunning ocean views. Located in a pristine environment, it provides the perfect retreat for relaxation and adventure."
+                path="/lodges/konokono-beach-resort"
+                image="https://res.cloudinary.com/drhl0yu7y/image/upload/v1730364344/lodges/konokono_beach_resort/Konokono_Beach_Resort_Infinity_Pool_uryvob.jpg"
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "Lodge",
+                    name: "Konokono Beach Resort",
+                    description: "Konokono Beach Resort offers a luxurious beachfront experience with modern amenities and stunning ocean views. Located in a pristine environment, it provides the perfect retreat for relaxation and adventure.",
+                    image: "https://res.cloudinary.com/drhl0yu7y/image/upload/v1730364344/lodges/konokono_beach_resort/Konokono_Beach_Resort_Infinity_Pool_uryvob.jpg",
+                    url: "https://www.tazamaafricasafari.com/lodges/konokono-beach-resort",
+                    keywords: base_keywords
+                }}
+            />
 
             <div className="relative h-screen">
                 <div className="absolute bottom-0 left-0 right-0 top-0 flex flex-col items-start justify-center bg-black/60 text-white">

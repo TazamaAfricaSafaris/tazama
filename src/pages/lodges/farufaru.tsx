@@ -57,7 +57,21 @@ const activities = [
 const Page = ({ images }: { images: ImageProps[] }) => {
     return (
         <>
-            <HeadSEO title="Tazama Africa Safari | Faru Faru"  />
+            <HeadSEO 
+                title="Faru Faru Lodge | Tazama Africa Safaris"
+                description="Discover the serenity of Tarangire Elephant Springs, the retreat in the heart of Tarangire National Park. Surrounded by the captivating landscapes of the African wilderness, their accommodations offer a peaceful escape amidst nature's splendor."
+                path="/lodges/farufaru"
+                image="https://res.cloudinary.com/drhl0yu7y/image/upload/v1730366312/lodges/farufaru/Singita_Faru_Faru_Lodge_Food_fgggml.jpg"
+                jsonLd={{
+                    "@context": "https://schema.org",
+                    "@type": "Lodge",
+                    name: "Faru Faru Lodge",
+                    description: "Situated in the western corridor of the legendary Serengeti, Singita Faru Faru Lodge overlooks a natural waterhole and the tree line of the Grumeti River. ",
+                    image: "https://res.cloudinary.com/drhl0yu7y/image/upload/v1730366312/lodges/farufaru/Singita_Faru_Faru_Lodge_Food_fgggml.jpg",
+                    url: "https://www.tazamaafricasafari.com/lodges/farufaru",
+                    keywords: base_keywords
+                }}
+            />
             <div className="relative h-screen">
                 <div className="absolute bottom-0 left-0 right-0 top-0 flex flex-col items-start justify-center bg-black/60 text-white overflow-hidden">
                     <Image

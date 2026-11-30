@@ -37,10 +37,20 @@ const Page = () => {
 
     return (
         <>
-            <HeadSEO 
-                title="Matemwe Retreat | Exclusive Beach Villas in Zanzibar" 
-                description="Indulge in ultimate privacy at Matemwe Retreat, featuring exclusive beach villas with private plunge pools and panoramic Indian Ocean views. Experience personalized service, exceptional dining, and world-class diving at nearby Mnemba Atoll."
-            />
+            <HeadSEO
+                            title="Lion's Paw | Tazama Africa Safaris"
+                            description="Nestled on the Eastern rim of the Ngorongoro Crater, the luxurious Ngorongoro, Lion's Paw presents captivating views of one of the world's most renowned natural wonders. This exquisite property features 19 opulent suites, offering guests a comfortable and stylish sanctuary as they embark on their unforgettable safari adventure."
+                            path="/lodges/lions-paw"
+                            image="https://res.cloudinary.com/drhl0yu7y/image/upload/v1730203838/lodges/lions-paw/LP_Double_1-min-scaled_dgq0vu.webp"
+                            jsonLd={{
+                                "@context": "https://schema.org",
+                                "@type": "Lodge",
+                                name: "Lion's Paw",
+                                description: "Nestled on the Eastern rim of the Ngorongoro Crater, the luxurious Ngorongoro, Lion's Paw presents captivating views of one of the world's most renowned natural wonders.",
+                                image: "https://res.cloudinary.com/drhl0yu7y/image/upload/v1730203838/lodges/lions-paw/LP_Double_1-min-scaled_dgq0vu.webp",
+                                keywords: base_keywords
+                            }}
+                        />
             <div className="relative h-screen">
                 <div className="absolute bottom-0 left-0 right-0 top-0 flex flex-col items-start justify-center bg-black/60 text-white">
                     <Image
